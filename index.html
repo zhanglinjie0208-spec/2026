@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>2026 | 跨越星河的倒计时</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;300;600;900&family=Space+Grotesk:wght@300;500;700&display=swap');
+
+        :root { --bg: #010206; --blue: #3b82f6; --cyan: #22d3ee; }
+        * { -webkit-tap-highlight-color: transparent; outline: none; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg);
+            margin: 0; padding: 0;
+            width: 100vw; height: 100vh;
+            overflow: hidden;
+            font-family: 'Space Grotesk', sans-serif;
+            color: white;
+            user-select: none;
+        }
+
+        /* 核心修改：在竖屏时强制旋转根容器为横屏显示 */
+        @media screen and (orientation: portrait) {
+            #root {
+                width: 100vh !important;
+                height: 100vw !important;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) rotate(90deg);
+                overflow: hidden;
+            }
+        }
+
+        #root { width: 100%; height: 100%; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* 线条感：多层科技网格 */
+        .background-decor {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background-image: 
+                linear-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
+        }
+
+        /* 极细动态脉冲线 */
+        .rhythm-lines {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .line-pulse-v {
+            position: absolute; width: 1px; height: 200%;
+            background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.2), var(--cyan), rgba(34, 211, 238, 0.2), transparent);
+            filter: blur(0.5px);
+            animation: v-sweep 12s linear infinite;
+        }
+
+        .line-wave-h {
+            position: absolute; height: 1px; width: 100%;
+            background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.1), transparent);
+            animation: h-drift 18s linear infinite;
+        }
+
+        @keyframes v-sweep {
+            0% { transform: translate(-10vw, -100%); }
+            100% { transform: translate(110vw, 100%); }
+        }
+
+        @keyframes h-drift {
+            0% { transform: translateY(-20vh); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(120vh); opacity: 0; }
+        }
+
+        .scanline {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(34, 211, 238, 0.03) 51%);
+            background-size: 100% 4px;
+            z-index: 50; pointer-events: none;
+        }
+
+        .art-text {
+            background: linear-gradient(90deg, #fff 0%, var(--cyan) 25%, #fff 50%, var(--blue) 75%, #fff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer-flow 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer-flow {
+            to { background-position: 200% center; }
+        }
+
+        .stardust {
+            pointer-events: none; position: absolute; background: #fff;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: stardust-flight 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+            z-index: 100;
+        }
+
+        @keyframes stardust-flight {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(180deg); opacity: 0; }
+        }
+
+        .digit-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
